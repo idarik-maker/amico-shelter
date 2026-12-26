@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наши животные — Amico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <a href="index.html" class="logo">Amico</a>
+        <button class="burger-menu" id="burger-btn">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="navigation" id="nav-menu">
+            <a href="index.html">Главная</a>
+            <a href="help.html">Как нам помочь</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="pets.html">Наши животные</a>
+        </nav>
+        <div class="header-actions">
+            <a href="favorites.html" class="favorites-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                Избранное
+            </a>
+            <a href="login.html" class="login-btn">Войти</a>
+            <a href="donate.html" class="header-button">Помочь приюту</a>
+        </div>
+    </div>
+</header>
+
+<section class="page-content">
+    <div class="container">
+        <h1 class="page-title">Наши питомцы</h1>
+        <p class="page-desc">Эти ребята ищут свой новый дом. Присмотритесь, возможно, кто-то из них ждет именно вас!</p>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="dog">Собаки</button>
+            <button class="filter-btn" data-filter="cat">Кошки</button>
+            <button class="filter-btn" data-filter="rabbit">Кролики</button>
+            <button class="filter-btn" data-filter="birds">Птицы</button>
+        </div>
+
+        <select id="sort-select" class="sort-select">
+            <option value="name:asc">Имя (А→Я)</option>
+            <option value="name:desc">Имя (Я→А)</option>
+            <option value="age:asc">Возраст (младше)</option>
+            <option value="age:desc">Возраст (старше)</option>
+            <option value="createdAt:desc">Новые сначала</option>
+        </select>
+
+        <div class="pets-page-grid" id="pets-container"></div>
+        <div class="pagination" id="pagination"></div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer-container">
+        <div class="footer-info">
+            <a href="index.html" class="logo footer-logo">Amico</a>
+            <p>Помогаем найти дом для животных с 2026 года.</p>
+        </div>
+        <div class="footer-links">
+            <a href="about.html">О нас</a>
+            <a href="pets.html">Животные</a>
+            <a href="help.html">Помощь приюту</a>
+            <a href="contacts.html">Контакты</a>
+        </div>
+        <div class="footer-social">
+            <a href="#">VK</a>
+            <a href="#">TG</a>
+            <a href="#">YT</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>© 2026 Amico. Все права защищены.</p>
+        <a href="#">Политика конфиденциальности</a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
