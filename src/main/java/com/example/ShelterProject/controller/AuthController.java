@@ -18,7 +18,7 @@ public class AuthController {
         this.repo = repo;
     }
 
-    // РЕГИСТРАЦИЯ
+   
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody User user) {
         if (repo.existsByEmail(user.getEmail())) {
@@ -36,7 +36,7 @@ public class AuthController {
         ));
     }
 
-    // ВХОД
+
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> body) {
         String email = body.get("email");
