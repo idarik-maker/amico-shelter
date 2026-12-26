@@ -4,11 +4,11 @@ import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDateTime;
 
-@Entity // это аннотация, которая говорит Hibernate/JPA: «этот класс — сущность, он связан с таблицей в базе данных».
-@Table(name = "adoptions") //просто дает название таблице, чтобы она не называлась как название класса
-@Data //генерирует геттеры/сеттеры
+@Entity
+@Table(name = "adoptions") 
+@Data 
 public class Adoption {
-    @Id // сам присваивает id, Hibernate забирает его и записывает в объект. Если id != null — Hibernate делает UPDATE.
+    @Id 
 
 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
