@@ -1,12 +1,8 @@
-// ==========================================
-// 1. ОБЩИЕ ДАННЫЕ И ПАМЯТЬ
-// ==========================================
+
 let favorites = JSON.parse(localStorage.getItem('amico_favorites')) || [];
 const API_URL = 'http://localhost:8080/api';
 
-// ==========================================
-// 2. БУРГЕР-МЕНЮ
-// ==========================================
+
 const burgerBtn = document.getElementById('burger-btn');
 const navMenu = document.getElementById('nav-menu');
 if (burgerBtn && navMenu) {
@@ -16,9 +12,7 @@ if (burgerBtn && navMenu) {
     });
 }
 
-// ==========================================
-// 3. ГЛАВНАЯ (улетающие сердечки)
-// ==========================================
+
 const heroLikeButtons = document.querySelectorAll('.pet-card .like-btn');
 heroLikeButtons.forEach(button => {
     button.addEventListener('click', function(e) {
@@ -34,9 +28,7 @@ heroLikeButtons.forEach(button => {
     });
 });
 
-// ==========================================
-// 4. СТРАНИЦА ЖИВОТНЫХ (pets.html)
-// ==========================================
+
 const petsContainer = document.getElementById('pets-container');
 const paginationContainer = document.getElementById('pagination');
 const sortSelect = document.getElementById('sort-select');
@@ -154,9 +146,7 @@ if (sortSelect) {
 
 if (petsContainer) loadPets();
 
-// ==========================================
-// 5. ИЗБРАННОЕ (favorites.html)
-// ==========================================
+
 const favoritesContainer = document.getElementById('favorites-container');
 const emptyMessage = document.getElementById('empty-message');
 
@@ -207,9 +197,7 @@ async function loadFavorites() {
 
 if (favoritesContainer) loadFavorites();
 
-// ==========================================
-// 6. DONATE (donate.html)
-// ==========================================
+
 const actionBtns = document.querySelectorAll('.action-btn');
 actionBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -367,7 +355,7 @@ if (walkForm) {
     });
 }
 
-// Игра-кликер
+
 const gamePet = document.getElementById('game-pet');
 const scoreDisplay = document.getElementById('score');
 const gameText = document.getElementById('game-text');
@@ -416,9 +404,7 @@ if (gamePet && scoreDisplay) {
     });
 }
 
-// ==========================================
-// 7. СТРАНИЦА ПИТОМЦА (pet.html)
-// ==========================================
+
 const petDetailName = document.getElementById('pet-detail-name');
 if (petDetailName) {
     const params = new URLSearchParams(window.location.search);
@@ -511,9 +497,7 @@ if (adoptForm) {
     });
 }
 
-// ==========================================
-// 8. АВТОРИЗАЦИЯ (login.html / модалка)
-// ==========================================
+
 const authModal = document.getElementById('auth-modal');
 const closeAuth = document.getElementById('close-auth');
 const loginForm = document.getElementById('login-form');
@@ -674,43 +658,114 @@ document.addEventListener('DOMContentLoaded', () => {
     if (savedName) updateHeaderUI(savedName);
 });
 
-// ==========================================
-// 9. АДМИН-СТРАНИЦА (admin.html)
-// ==========================================
+
 const adoptionsContainer = document.getElementById('adoptions-container');
-if (adoptionsContainer) {
+const adminPetsContainer = document.getElementById('admin-pets-container');
+const addPetForm = document.getElementById('add-pet-form');
+
+if (adoptionsContainer || adminPetsContainer) {
     const role = localStorage.getItem('amico_user_role') || 'USER';
+
     if (role !== 'ADMIN') {
-        adoptionsContainer.innerHTML = '<p style="color:#7a6b61;">Доступ только для администратора.</p>';
+        if (adoptionsContainer) adoptionsContainer.innerHTML = '<p style="color:#7a6b61;">Доступ только для администратора.</p>';
+        if (adminPetsContainer) adminPetsContainer.innerHTML = '';
+        if (addPetForm) addPetForm.style.display = 'none';
     } else {
-        fetch(`${API_URL}/adoptions`, {
-            headers: { 'X-User-Role': 'ADMIN' }
-        })
-        .then(res => res.json())
-        .then(list => {
-            adoptionsContainer.innerHTML = '';
-            if (list.length === 0) {
-                adoptionsContainer.innerHTML = '<p style="color:#7a6b61;">Заявок пока нет.</p>';
-                return;
-            }
-            list.forEach(a => {
-                const div = document.createElement('div');
-                div.className = 'pet-page-card';
-                div.style.padding = '20px';
-                div.innerHTML = `
-                    <h3>Заявка #${a.id}</h3>
-                    <p>Тип: ${a.type === 'WALK' ? 'Запись на выгул' : 'Усыновление'}</p>
-                    <p>Питомец: ${a.petId ? 'ID ' + a.petId : '—'}</p>
-                    <p>Пользователь: ${a.userName}</p>
-                    <p>Телефон: ${a.phone}</p>
-                    <p>Комментарий: ${a.comment || '—'}</p>
-                    <p>Статус: ${a.status}</p>
-                    <button class="adopt-btn" onclick="deleteAdoption(${a.id})">Удалить</button>
-                `;
-                adoptionsContainer.appendChild(div);
+
+        if (adoptionsContainer) {
+            fetch(`${API_URL}/adoptions`, {
+                headers: { 'X-User-Role': 'ADMIN' }
+            })
+            .then(res => res.json())
+            .then(list => {
+                adoptionsContainer.innerHTML = '';
+                if (list.length === 0) {
+                    adoptionsContainer.innerHTML = '<p style="color:#7a6b61;">Заявок пока нет.</p>';
+                    return;
+                }
+                list.forEach(a => {
+                    const div = document.createElement('div');
+                    div.className = 'pet-page-card';
+                    div.style.padding = '20px';
+                    div.innerHTML = `
+                        <h3>Заявка #${a.id}</h3>
+                        <p>Тип: ${a.type === 'WALK' ? 'Запись на выгул' : 'Усыновление'}</p>
+                        <p>Питомец: ${a.petId ? 'ID ' + a.petId : '—'}</p>
+                        <p>Пользователь: ${a.userName}</p>
+                        <p>Телефон: ${a.phone}</p>
+                        <p>Комментарий: ${a.comment || '—'}</p>
+                        <p>Статус: ${a.status}</p>
+                        <button class="adopt-btn" onclick="deleteAdoption(${a.id})">Удалить</button>
+                    `;
+                    adoptionsContainer.appendChild(div);
+                });
+            })
+            .catch(err => console.error(err));
+        }
+
+
+        if (adminPetsContainer) {
+            fetch(`${API_URL}/pets?size=1000`)
+                .then(res => res.json())
+                .then(data => {
+                    adminPetsContainer.innerHTML = '';
+                    data.content.forEach(pet => {
+                        const card = document.createElement('div');
+                        card.className = 'pet-page-card';
+                        card.innerHTML = `
+                            <div class="pet-image-wrapper">
+                                <img src="${pet.imageUrl || 'images/dog.jpg'}" alt="${pet.name}">
+                            </div>
+                            <div class="pet-info">
+                                <h3>${pet.name}</h3>
+                                <p>${pet.description || ''}</p>
+                                <button class="adopt-btn" onclick="deletePet(${pet.id})">Удалить</button>
+                            </div>
+                        `;
+                        adminPetsContainer.appendChild(card);
+                    });
+                })
+                .catch(err => console.error(err));
+        }
+
+
+        if (addPetForm) {
+            addPetForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const pet = {
+                    name: document.getElementById('pet-name').value.trim(),
+                    type: document.getElementById('pet-type').value,
+                    description: document.getElementById('pet-desc').value.trim(),
+                    imageUrl: document.getElementById('pet-img').value.trim(),
+                    age: Number(document.getElementById('pet-age').value),
+                    gender: document.getElementById('pet-gender').value,
+                    vaccinated: document.getElementById('pet-vaccinated').value === 'true',
+                    sterilized: document.getElementById('pet-sterilized').value === 'true'
+                };
+
+                try {
+                    const res = await fetch(`${API_URL}/pets`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-User-Role': 'ADMIN'
+                        },
+                        body: JSON.stringify(pet)
+                    });
+
+                    if (res.ok) {
+                        alert('Животное добавлено!');
+                        addPetForm.reset();
+                        window.location.reload();
+                    } else {
+                        alert('Не удалось добавить животное.');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Ошибка соединения.');
+                }
             });
-        })
-        .catch(err => console.error(err));
+        }
     }
 }
 
@@ -720,4 +775,17 @@ async function deleteAdoption(id) {
         headers: { 'X-User-Role': 'ADMIN' }
     });
     window.location.reload();
+}
+
+async function deletePet(id) {
+    if (!confirm('Удалить животное?')) return;
+    const res = await fetch(`${API_URL}/pets/${id}`, {
+        method: 'DELETE',
+        headers: { 'X-User-Role': 'ADMIN' }
+    });
+    if (res.ok) {
+        window.location.reload();
+    } else {
+        alert('Не удалось удалить');
+    }
 }
