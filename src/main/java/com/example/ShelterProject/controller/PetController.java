@@ -22,7 +22,7 @@ public class PetController {
 
     public PetController(PetRepository repo) { this.repo = repo; }
 
-    // READ с пагинацией, сортировкой, фильтрацией
+   
     @GetMapping
     public Page<Pet> list(
             @RequestParam(required = false) PetsType type,
