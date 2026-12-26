@@ -18,14 +18,14 @@ public class AdoptionController {
         this.repo = repo;
     }
 
-    // Создать заявку — доступно всем (или только авторизованным, проверка на фронте)
+   
     @PostMapping
     public Adoption create(@RequestBody Adoption adoption) {
         adoption.setStatus("NEW");
         return repo.save(adoption);
     }
 
-    // Список заявок — только для админа
+   
     @GetMapping
     public ResponseEntity<List<Adoption>> list(@RequestHeader(value = "X-User-Role", required = false) String role) {
         if (!"ADMIN".equals(role)) {
@@ -34,7 +34,7 @@ public class AdoptionController {
         return ResponseEntity.ok(repo.findAll());
     }
 
-    // Удалить заявку — только админ
+    
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id,
                                        @RequestHeader(value = "X-User-Role", required = false) String role) {
